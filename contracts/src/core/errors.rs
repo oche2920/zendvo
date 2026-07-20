@@ -1,2 +1,9 @@
-// Defines the common error types used across all modules in the contract.
-// e.g., ContractError enum containing errors like Unauthorized, InvalidAmount, TimeLockActive.
+use soroban_sdk::contracterror;
+
+#[contracterror]
+#[derive(Debug, Clone, Eq, PartialEq)]
+pub enum ContractError {
+    Unauthorized = 0,
+    InvalidAmount = 1,
+    Overflow = 2,
+}
